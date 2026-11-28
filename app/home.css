@@ -83,3 +83,48 @@
   .hm-steps li + li { border-left: 0; border-top: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) { .hm-hero > div, .hm-shot { animation: none; } }
+
+/* Colori: blu notte per la fiducia, verde per il guadagno */
+:root { --gain: #15803d; --gain-bright: #34d399; --gain-soft: #e7f6ee; --sky-soft: #e6eefc; }
+.hm-top { background: #16134d; box-shadow: 0 0 0 100vmax #16134d; clip-path: inset(0 -100vmax); margin-top: -28px; padding-top: 28px; margin-bottom: 0; }
+.hm-top .brand, .hm-top .brand b { color: #fff; }
+.hm-top .brand b { color: #8fb4ff; }
+.hm-top .hm-links a:not(.btn) { color: #dfe3ff; }
+.hm-top .hm-links a:not(.btn):hover { background: rgba(255,255,255,.1); color: #fff; }
+.hm-top .hm-links .btn, .hm-end .btn.cta, .hm-cta .btn.go { background: var(--gain-bright); border-color: var(--gain-bright); color: #052e1c; }
+.hm-top .hm-links .btn:hover, .hm-top .hm-cta .btn:hover:not(.ghost), .hm-end .btn.cta:hover { background: #6ee7b7; color: #052e1c; }
+.hm-top h1 { color: #fff; }
+.hm-gain { color: var(--gain-bright); }
+.hm-top .lead { color: #cfd5f7; }
+.hm-top .hm-cta .btn:not(.ghost) { background: var(--gain-bright); border-color: var(--gain-bright); color: #052e1c; }
+.hm-top .hm-cta .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
+.hm-top .hm-cta .btn.ghost:hover { background: rgba(255,255,255,.12); }
+.hm-top .hm-ex { color: #cfd5f7; border-top-color: rgba(255,255,255,.2); }
+.hm-top .hm-exl { color: #fff; }
+.hm-top .hm-shot img { box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 30px 50px -28px rgba(0,0,0,.6); }
+.hm-top .hm-shot figcaption { color: #b5bce6; }
+.hm-hero { padding-bottom: 64px; }
+
+/* Passi: fascia azzurra, numeri verdi */
+.hm-steps { background: #fff; border-color: #cfdcf7; box-shadow: 0 18px 36px -28px rgba(22,19,77,.35); }
+.hm-steps .n { color: var(--gain); }
+.hm-sec#come { background: var(--sky-soft); box-shadow: 0 0 0 100vmax var(--sky-soft); clip-path: inset(0 -100vmax); padding: 64px 0 64px; margin-top: 0; }
+.hm-sec#come .sub { color: #4a5078; }
+
+/* Dove promuovere: verde chiaro */
+.hm-page .promo-hl { background: var(--gain-soft); border-color: #b7e3c9; }
+.hm-page .promo-hl .chips li { background: #fff; border-color: #9fd6b7; color: #0f5132; }
+.hm-page .promo-hl h2 { color: #0b3d24; }
+
+/* Regole: segno verde sulle voci, linee azzurre */
+.hm-rules div { border-top-color: #cfdcf7; }
+.hm-rules dt { color: var(--gain); }
+
+/* Chiusura */
+.hm-end { background: linear-gradient(135deg, #16134d 0%, #1d1a6b 100%); }
+.hm-end h2 { color: #fff; }
+
+.hm-ex b.hm-gain, .hm-top .hm-ex b.hm-gain { color: var(--gain-bright); }
+.hm-top .hm-ex b.hm-exl { color: #fff; }
+.hm-end { background: #16134d; }
+.hm-rules { margin-top: 24px; }

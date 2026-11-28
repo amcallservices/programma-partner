@@ -52,6 +52,7 @@ export default function Home() {
     <div className="wrap hm-page">
       <Glow />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
+      <div className="hm-top">
       <nav className="hm-nav" aria-label="Principale">
         <Brand />
         <div className="hm-links">
@@ -65,13 +66,13 @@ export default function Home() {
 
       <header className="hm-hero">
         <div>
-          <h1>Condividi un link. Guadagni il 15% su ogni vendita.</h1>
+          <h1>Condividi un link. Guadagni il <span className="hm-gain">15%</span> su ogni vendita.</h1>
           <p className="lead">Ricevi un link personale per ognuno dei 6 siti. Quando chi lo apre acquista, il 15% è tuo.</p>
           <p className="hm-cta">
             <a className="btn" href={WA} target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a>
             <a className="btn ghost" href="/demo">Guarda il pannello di prova</a>
           </p>
-          <p className="hm-ex"><b>Un esempio:</b> un cliente acquista a 39 €, a te vanno 5,72 €. Vedi ogni vendita nel pannello.</p>
+          <p className="hm-ex"><b className="hm-exl">Un esempio:</b> un cliente acquista a 39 €, a te vanno <b className="hm-gain">5,72 €</b>. Vedi ogni vendita nel pannello.</p>
         </div>
         <figure className="hm-shot">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -79,6 +80,7 @@ export default function Home() {
           <figcaption>Dal tuo pannello copi il link e lo pubblichi dove vuoi.</figcaption>
         </figure>
       </header>
+      </div>
 
       <section className="hm-sec" id="come" aria-labelledby="come-t">
         <h2 id="come-t">Come funziona</h2>
