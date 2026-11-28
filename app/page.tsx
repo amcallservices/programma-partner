@@ -71,6 +71,7 @@ export default function Home() {
             <a className="btn" href={WA} target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a>
             <a className="btn ghost" href="/demo">Guarda il pannello di prova</a>
           </p>
+          <p className="hm-ex"><b>Un esempio:</b> un cliente acquista a 39 €, a te vanno 5,72 €. Vedi ogni vendita nel pannello.</p>
         </div>
         <figure className="hm-shot">
           {/* eslint-disable-next-line @next/next/no-img-element */}
