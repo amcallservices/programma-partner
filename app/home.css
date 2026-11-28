@@ -1,0 +1,67 @@
+/* Home: nuovo layout. Colori, font e raggi vengono dal sistema del progetto (variabili in globals.css). */
+.hm-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; margin-bottom: 8px; }
+.hm-nav .brand { margin: 0; color: var(--ink); }
+.hm-nav .brand b { color: var(--soft); }
+.hm-links { display: flex; align-items: center; gap: 4px; }
+.hm-links a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 12px; border-radius: 8px; transition: background-color .18s ease, color .18s ease; }
+.hm-links a:hover { background: #fff; color: var(--ink); }
+.hm-links .btn { margin-left: 8px; color: #fff; }
+.hm-links .btn:hover { background: #221d7a; color: #fff; }
+
+.hm-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 56px; align-items: center; padding: 40px 0 72px; }
+.hm-hero h1 { font-size: clamp(34px, 4.1vw, 52px); line-height: 1.1; letter-spacing: -0.02em; text-wrap: pretty; }
+.hm-hero .lead { margin: 20px 0 0; font-size: 19px; max-width: 30em; text-wrap: pretty; }
+.hm-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.hm-cta .btn { min-height: 48px; padding: 12px 22px; font-size: 16px; }
+.hm-shot { margin: 0; }
+.hm-shot img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px rgba(22, 19, 77, .1), 0 28px 48px -28px rgba(22, 19, 77, .45); }
+.hm-shot figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
+
+.hm-sec { padding: 8px 0 24px; }
+.hm-sec h2 { margin: 0 0 8px; font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -0.015em; text-wrap: balance; }
+.hm-sec > p.sub { margin: 0 0 28px; color: var(--muted); max-width: 40em; text-wrap: pretty; }
+.hm-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.hm-steps li { display: grid; gap: 8px; align-content: start; }
+.hm-steps .n { font-family: var(--serif); font-weight: 700; font-size: 56px; line-height: 1; color: var(--soft); font-variant-numeric: tabular-nums; }
+.hm-steps h3 { font-size: 21px; }
+.hm-steps p { margin: 0; color: var(--text); max-width: 26em; text-wrap: pretty; }
+
+.hm-stage { margin: 72px 0 0; }
+
+.hm-rules { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 56px; }
+.hm-rules div { padding: 18px 0; }
+.hm-rules dt { font-weight: 700; color: var(--ink); font-size: 17px; }
+.hm-rules dd { margin: 4px 0 0; color: var(--text); text-wrap: pretty; }
+
+.hm-end { margin: 72px 0 0; padding: 48px; border-radius: 22px; background: var(--ink); color: #fff; display: grid; gap: 14px; justify-items: start; }
+.hm-end h2 { color: #fff; margin: 0; font-size: clamp(28px, 3.6vw, 40px); text-wrap: balance; }
+.hm-end p { margin: 0; color: #c9cdf0; max-width: 34em; text-wrap: pretty; }
+.hm-end .hm-cta { margin-top: 10px; }
+.hm-end .btn.cta { background: #fff; border-color: #fff; color: var(--ink); }
+.hm-end .btn.cta:hover { background: #e8ebff; }
+.hm-end .btn.ghost { color: #fff; border-color: rgba(255, 255, 255, .45); }
+.hm-end .btn.ghost:hover { background: rgba(255, 255, 255, .12); }
+
+.hm-page h2.hm-h { font-size: clamp(26px, 3.4vw, 36px); margin: 72px 0 16px; letter-spacing: -0.015em; text-wrap: balance; }
+
+@media (max-width: 860px) {
+  .hm-hero { grid-template-columns: 1fr; gap: 36px; padding: 24px 0 48px; }
+  .hm-steps { grid-template-columns: 1fr; gap: 28px; }
+  .hm-steps li { grid-template-columns: 64px 1fr; column-gap: 8px; }
+  .hm-steps .n { grid-row: span 2; font-size: 44px; }
+  .hm-rules { grid-template-columns: 1fr; }
+  .hm-links a:not(.btn) { display: none; }
+  .hm-end { padding: 32px 22px; }
+  .hm-stage { margin-top: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .hm-links a { transition: none; } }
+
+.hm-links .btn { white-space: nowrap; gap: 0; }
+@media (max-width: 860px) { .hm-lg { display: none; } .hm-cta .btn { flex: 1 1 100%; } }
+
+/* Sezione "dove pubblicare": stessa famiglia grafica del resto della pagina, senza gradiente */
+.hm-page .promo-hl { background: #fff; color: var(--text); border: 1px solid var(--line); box-shadow: none; border-radius: 16px; }
+.hm-page .promo-hl h2 { color: var(--ink); }
+.hm-page .promo-hl p { color: var(--text); }
+.hm-page .promo-hl .promo-sub { color: var(--muted); font-weight: 400; }
+.hm-page .promo-hl .chips li { background: var(--paper); color: var(--ink); border: 1px solid var(--line-strong); }

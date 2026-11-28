@@ -1,7 +1,7 @@
+import "./home.css";
 import SiteSlider from "./SiteSlider";
 import Simulator from "./Simulator";
 import Glow from "./Glow";
-import HowSlides from "./HowSlides";
 import Brand from "./Brand";
 import { SITE_URL } from "@/lib/siteUrl";
 import { SITES } from "@/lib/sites";
@@ -32,41 +32,72 @@ const JSON_LD = {
   ],
 };
 
-const HERO: Record<string, { h: string; lead: string }> = {
-  a: { h: "Condividi un link. Guadagni il 15% su ogni vendita.", lead: "Ricevi un link personale per ciascuno dei nostri 6 siti. Chi lo apre e poi acquista è una tua vendita, e il compenso è tuo." },
-  b: { h: "Fai conoscere i nostri siti. Noi ti paghiamo ogni vendita.", lead: "Scrittura, self publishing e marketing con l'AI: 6 siti italiani da promuovere con il tuo link personale, sui social, nei forum e nei gruppi." },
-  c: { h: "Diventa partner: il 15% di ogni vendita è tuo.", lead: "Promuovi i nostri 6 siti con il tuo link personale. Più lo pubblichi dove ci sono persone interessate, più vendite si collegano a te." },
-};
-const VANTAGGI = ["Nessun investimento e nessun acquisto obbligatorio", "Orari liberi: pubblichi quando vuoi", "Immagini, video e testi già pronti", "Pannello personale con link e guadagni in tempo reale", "Pagamento mensile con bonifico, da 20 €"];
+const WA = `https://wa.me/393282693777?text=${encodeURIComponent("Ti scrivo dal sito partner, voglio collaborare.")}`;
+const PASSI: [string, string][] = [
+  ["Chiedi l'accesso", "Ci scrivi su WhatsApp e ricevi il tuo pannello personale, con i tuoi link già pronti."],
+  ["Pubblica il tuo link", "Su social, forum e gruppi. Immagini, video e testi sono già pronti nel pannello."],
+  ["Incassi il 15%", "Il compenso matura dopo 30 giorni e arriva ogni mese con bonifico, da 20 €."],
+];
+const REGOLE: [string, string][] = [
+  ["Compenso", "Il 15% sul netto di ogni acquisto, cioè dopo le commissioni di pagamento."],
+  ["Maturazione", "Dopo 30 giorni, il tempo in cui un cliente può chiedere il rimborso."],
+  ["Pagamento", "Una volta al mese con bonifico, quando il maturato arriva a 20 €."],
+  ["Attribuzione", "Vale il primo partner che ha portato quella persona, per 12 mesi."],
+  ["Costi", "Nessun investimento e nessun acquisto obbligatorio."],
+  ["Cosa vedi", "Click, email raccolte, vendite e compensi in tempo reale nel tuo pannello."],
+];
 
 export default function Home() {
-  const hv = HERO.a;
   return (
-    <div className="wrap">
+    <div className="wrap hm-page">
       <Glow />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
-      <header className="hero-home" data-glow>
+      <nav className="hm-nav" aria-label="Principale">
+        <Brand />
+        <div className="hm-links">
+          <a href="#come">Come funziona</a>
+          <a href="#siti">I 6 siti</a>
+          <a href="#calcolo">Guadagni</a>
+          <a href="#domande">Domande</a>
+          <a className="btn small" href={WA} target="_blank" rel="noopener noreferrer">Scrivici<span className="hm-lg">&nbsp;su WhatsApp</span></a>
+        </div>
+      </nav>
+
+      <header className="hm-hero">
         <div>
-          <Brand />
-          <h1>{hv.h}</h1>
-          <p className="lead" style={{ marginTop: 18 }}>{hv.lead}</p>
-          <ul className="hero-ticks">
-            {VANTAGGI.map((t) => (<li key={t}>{t}</li>))}
-          </ul>
-          <p style={{ marginTop: 22, display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <a className="btn cta" href={`https://wa.me/393282693777?text=${encodeURIComponent("Ti scrivo dal sito partner, voglio collaborare.")}`} target="_blank" rel="noopener noreferrer">Scrivici per iniziare</a>
-            <a className="btn ghost" href="/demo">Guarda una pagina partner di prova</a>
-            <a className="btn ghost" href="#calcolo">Calcola quanto puoi guadagnare</a>
+          <h1>Condividi un link. Guadagni il 15% su ogni vendita.</h1>
+          <p className="lead">Ricevi un link personale per ognuno dei 6 siti. Quando chi lo apre acquista, il 15% è tuo.</p>
+          <p className="hm-cta">
+            <a className="btn" href={WA} target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a>
+            <a className="btn ghost" href="/demo">Guarda il pannello di prova</a>
           </p>
         </div>
+        <figure className="hm-shot">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/panel-demo.png" width={1000} height={976} alt="I link personali nel pannello del partner: un link per ogni sito, con i pulsanti Copia il link e Condividi" fetchPriority="high" />
+          <figcaption>Dal tuo pannello copi il link e lo pubblichi dove vuoi.</figcaption>
+        </figure>
+      </header>
+
+      <section className="hm-sec" id="come" aria-labelledby="come-t">
+        <h2 id="come-t">Come funziona</h2>
+        <p className="sub">Tre passi, nessun costo. Il resto lo fa il tuo link.</p>
+        <ol className="hm-steps">
+          {PASSI.map(([t, d], i) => (
+            <li key={t}><span className="n" aria-hidden="true">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="hero-home hm-stage" id="siti" data-glow>
         <div className="ss-intro">
           <h2>I 6 siti che puoi promuovere con il tuo link</h2>
           <p>Scegli quelli più adatti al tuo pubblico: per ognuno vedi a chi serve, cosa offre e quanto puoi guadagnare.</p>
         </div>
         <SiteSlider />
-      </header>
+      </section>
 
-      <section className="promo-hl" id="promuovi" aria-labelledby="promuovi-t">
+      <section className="promo-hl" id="promuovi" aria-labelledby="promuovi-t" style={{ marginTop: 72 }}>
         <h2 id="promuovi-t">Guadagni solo se promuovi il tuo link personale</h2>
         <p>
           Il link è tuo e lo diffondi tu, dove ci sono persone interessate. Più lo pubblichi, più persone arrivano e più acquisti si
@@ -78,32 +109,36 @@ export default function Home() {
           ))}
         </ul>
         <p className="promo-sub">Ti diamo anche immagini, video e testi già pronti: li scarichi dal tuo pannello e li pubblichi con il tuo link.</p>
-        <p style={{ margin: "16px 0 0", display: "flex", gap: 12, flexWrap: "wrap" }}>
-          <a className="btn cta" href="/demo">Guarda una pagina partner di prova</a>
-        </p>
       </section>
 
-      <h2 id="come">Come funziona</h2>
-      <div className="steps">
-        <div className="card" data-glow><h3>Ricevi il tuo pannello</h3><p className="muted" style={{ marginTop: 6 }}>Ti inviamo un indirizzo privato con i tuoi sei link e un tour guidato che spiega ogni numero.</p></div>
-        <div className="card" data-glow><h3>Pubblica i link</h3><p className="muted" style={{ marginTop: 6 }}>Sui social, nei forum e nei gruppi. Chi li apre lascia la sua email e viene portato subito sul sito scelto.</p></div>
-        <div className="card" data-glow><h3>Le vendite si collegano a te</h3><p className="muted" style={{ marginTop: 6 }}>Riconosciamo l&apos;acquisto dall&apos;email. Vale il primo partner che ha segnalato quella persona, per 12 mesi.</p></div>
-        <div className="card" data-glow><h3>Ricevi il compenso</h3><p className="muted" style={{ marginTop: 6 }}>Il 15% sul netto incassato, maturato dopo 30 giorni e pagato ogni mese dai 20 €.</p></div>
-      </div>
-
-      <h2 id="guarda">Guarda come funziona, passo passo</h2>
-      <HowSlides />
-
-      <h2 id="calcolo">Quanto puoi guadagnare</h2>
+      <h2 className="hm-h" id="calcolo">Quanto puoi guadagnare</h2>
       <div className="card" data-glow><Simulator /></div>
 
-      <h2>Domande frequenti</h2>
+      <section className="hm-sec" aria-labelledby="regole-t" style={{ marginTop: 72 }}>
+        <h2 id="regole-t">Le regole, in breve</h2>
+        <dl className="hm-rules">
+          {REGOLE.map(([t, d]) => (
+            <div key={t}><dt>{t}</dt><dd>{d}</dd></div>
+          ))}
+        </dl>
+      </section>
+
+      <h2 className="hm-h" id="domande">Domande frequenti</h2>
       {FAQ.map(([q, a]) => (
         <details className="faq" key={q}><summary>{q}</summary><p>{a}</p></details>
       ))}
 
+      <section className="hm-end" aria-labelledby="fine-t">
+        <h2 id="fine-t">Inizia oggi: ti basta un messaggio</h2>
+        <p>Scrivici su WhatsApp. Ti spieghiamo tutto e, se vuoi partire, ti diamo il tuo pannello con i link da condividere.</p>
+        <p className="hm-cta">
+          <a className="btn cta" href={WA} target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a>
+          <a className="btn ghost" href="/demo">Guarda il pannello di prova</a>
+        </p>
+      </section>
+
       <p className="foot">
-        Programma partner dell&apos;ecosistema Self Publishing
+        Programma partner dell&apos;ecosistema Self Publishing. Collaborazione indipendente a commissione: nessuno stipendio fisso e nessun guadagno garantito.
       </p>
     </div>
   );
