@@ -5,6 +5,7 @@ import { isBot } from "@/lib/bots";
 import Link from "next/link";
 import { db } from "@/lib/supabase";
 import { getSite, SITE_EN } from "@/lib/sites";
+import { SITE_URL } from "@/lib/siteUrl";
 import { LANDING, pickLang } from "@/lib/i18n";
 import LangSwitch from "../../../LangSwitch";
 
@@ -12,7 +13,20 @@ const COVER: Record<string, string> = { com: "#4f46c8" };
 import { submitLead } from "./actions";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { robots: { index: false, follow: false } };
+export function generateMetadata({ params }: { params: { code: string; site: string } }): Metadata {
+  const site = getSite(params.site);
+  if (!site) return { robots: { index: false, follow: false } };
+  const title = `${site.name}: ${site.headline}`;
+  const description = site.pitch;
+  const image = `${SITE_URL}/og/${site.key}.png`;
+  return {
+    title,
+    description,
+    robots: { index: false, follow: false },
+    openGraph: { title, description, type: "website", siteName: site.name, images: [{ url: image, width: 1200, height: 630, alt: site.name }] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
+  };
+}
 
 export default async function Landing({
   params,
