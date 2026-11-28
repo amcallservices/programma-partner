@@ -77,7 +77,7 @@ export default async function Partners({
 
               <p className="muted" style={{ margin: "14px 0 0" }}>Link da usare nei suoi contenuti:</p>
               {SITES.map((s) => {
-                const url = `${base}/go/${p.code}/${s.key}`;
+                const url = `${base}/r/${p.code}/${s.key}`;
                 return (
                   <div className="linkrow" key={s.key} style={{ ["--c" as string]: s.color }}>
                     <span className="dot" />

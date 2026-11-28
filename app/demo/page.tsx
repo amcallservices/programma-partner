@@ -24,7 +24,7 @@ const SALES = [
 export default function Demo() {
   const T = PANEL.it;
   const S = SIMPLE.it;
-  const items = SITES.map((s) => ({ key: s.key, name: s.name, color: s.color, url: `${SITE_URL}/go/tuo-nome/${s.key}`, note: "Esempio: il tuo link vero avrà il tuo nome" }));
+  const items = SITES.map((s) => ({ key: s.key, name: s.name, color: s.color, url: `${SITE_URL}/r/tuo-nome/${s.key}`, note: "Esempio: il tuo link vero avrà il tuo nome" }));
   const cents = (st: string) => Math.round(SALES.filter((x) => x.st === st).reduce((a, x) => a + gain(x.price), 0) * 100);
 
   return (

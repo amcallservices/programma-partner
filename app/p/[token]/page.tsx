@@ -90,7 +90,7 @@ export default async function PartnerPage({
       </section>
       <ThreeSteps title={S.stepsTitle} steps={S.steps} />
       <ShareCards
-        items={perSite.map((x) => ({ key: x.key, name: x.name, color: x.color, url: `${base}/go/${partner.code}/${x.key}`, note: T.clicksEmails(x.clicks, x.leads) }))}
+        items={perSite.map((x) => ({ key: x.key, name: x.name, color: x.color, url: `${base}/r/${partner.code}/${x.key}`, note: T.clicksEmails(x.clicks, x.leads) }))}
         labels={{ title: S.linksTitle, sub: S.linksSub, warn: S.warn, copy: S.copy, copied: S.copied, share: S.share, shareOn: S.shareOn, msg: S.msg }}
       />
       <p className="muted" style={{ margin: "14px 0 0" }}>{T.linksNote}</p>
@@ -123,7 +123,7 @@ export default async function PartnerPage({
           })}
         </nav>
         {perSite.map((s) => {
-          const link = `${base}/go/${partner.code}/${s.key}`;
+          const link = `${base}/r/${partner.code}/${s.key}`;
           const list = (promo ?? []).filter((i) => i.site_key === s.key && i.lang === lang);
           const pub = (p: string) => supa.storage.from(PROMO_BUCKET).getPublicUrl(p).data.publicUrl;
           const gitems: GItem[] = list.map((i) => {

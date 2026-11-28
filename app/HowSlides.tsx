@@ -52,7 +52,7 @@ function Copy() {
         <div className="hs-thumb"><span>Immagine</span></div>
         <div className="hs-text">
           <p>📚 Hai un&apos;idea per un libro? Scrivilo con l&apos;AI, passo dopo passo.</p>
-          <p className="hs-link">programma-partner…/go/<b>marta</b>/seo</p>
+          <p className="hs-link">programma-partner…/r/<b>marta</b>/seo</p>
         </div>
         <div className="hs-row">
           <span className="hs-btn ghost">Scarica</span>
@@ -69,7 +69,7 @@ function Post() {
     <div className="hs-scene hs-post" aria-hidden="true">
       <div className="hs-phone">
         <div className="hs-compose">
-          <div className="hs-caption"><span>Hai un&apos;idea per un libro? Scrivilo con l&apos;AI.</span><span className="l"> programma-partner…/go/marta/seo</span></div>
+          <div className="hs-caption"><span>Hai un&apos;idea per un libro? Scrivilo con l&apos;AI.</span><span className="l"> programma-partner…/r/marta/seo</span></div>
           <div className="hs-thumb sm" />
           <div className="hs-btn pub">Pubblica</div>
         </div>
