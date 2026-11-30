@@ -63,6 +63,15 @@ export const SITES: Site[] = [
     pitch: "Un servizio di ghostwriting: racconti l'idea o la storia e ricevi il tuo ebook di 150 pagine, con copertina e revisione se li scegli.",
     bullets: ["Ebook di 150 pagine scritto per te", "Copertina e revisione facoltative", "Da 19,99 €, senza scrivere una riga"],
   },
+  {
+    key: "call",
+    name: "Agente di call",
+    url: "https://agente-di-call.vercel.app",
+    color: "#0e7490",
+    headline: "Chi chiama trova sempre risposta",
+    pitch: "Un assistente telefonico con intelligenza artificiale risponde alle chiamate della tua attività, prende gli appuntamenti nel tuo Google Calendar e risponde alle domande dei clienti.",
+    bullets: ["Risponde 24 ore su 24, in italiano", "Appuntamenti su Google Calendar, senza doppie prenotazioni", "Paghi a crediti, solo i minuti usati"],
+  },
 ];
 
 export function getSite(key: string): Site | undefined {
@@ -100,6 +109,12 @@ export const SITE_EN: Record<string, { headline: string; pitch: string; bullets:
     pitch: "A ghostwriting service: you tell us the idea or the story and you get your 150-page ebook, with cover and revision if you choose them.",
     bullets: ["150-page ebook written for you", "Cover and revision optional", "From €19.99, without writing a line"],
   },
+};
+
+SITE_EN.call = {
+  headline: "Callers always get an answer",
+  pitch: "An AI phone assistant answers your business calls, books appointments in your Google Calendar and answers your customers' questions.",
+  bullets: ["Answers around the clock, in Italian", "Appointments on Google Calendar, no double bookings", "Pay with credits, only for the minutes used"],
 };
 
 /** Suggerimenti per i partner: come attirare nuovi utenti, sito per sito. */
@@ -286,4 +301,36 @@ ESEMPI.cds = [
   { nome: "Solo Ebook", dettaglio: "150 pagine", prezzo: 19.99 },
   { nome: "Ebook + Copertina", dettaglio: "150 pagine", prezzo: 29.99 },
   { nome: "Libro Completo", dettaglio: "con copertina e revisione", prezzo: 39.99 },
+];
+
+/* Agente di call (settimo sito). Prezzi letti sul sito il 30/11/2026: pacchetti di crediti e numero dedicato a 50 € al mese. */
+TIPS.it.call = {
+  who: "Titolari di piccole attività che perdono chiamate perché sono occupati o chiusi: studi medici e dentistici, parrucchieri, centri estetici, ristoranti, officine, palestre, studi professionali, agenzie immobiliari.",
+  ideas: [
+    "Parti dal problema: «Quante chiamate perdi mentre lavori?». Ogni chiamata persa è un cliente che chiama un altro.",
+    "Parla ai titolari che conosci di persona: il parrucchiere, il dentista, il ristorante sotto casa. Un messaggio diretto con il tuo link vale più di un annuncio.",
+    "Fai vedere l'esempio: sul sito c'è una chiamata simulata per ogni tipo di attività. In pochi secondi si capisce cosa fa.",
+    "Ricorda che non serve un abbonamento: si pagano i crediti usati, e per provare l'assistente dal browser bastano i crediti.",
+  ],
+};
+TIPS.en.call = {
+  who: "Owners of small businesses who lose calls because they are busy or closed: medical and dental practices, hairdressers, beauty centres, restaurants, garages, gyms, professional offices, estate agencies.",
+  ideas: [
+    "Start from the problem: \"How many calls do you miss while you work?\". Every missed call is a customer who calls someone else.",
+    "Talk to business owners you know in person: the hairdresser, the dentist, the restaurant down the road. A direct message with your link beats an ad.",
+    "Show the example: the site has a simulated call for each type of business. In a few seconds it is clear what it does.",
+    "Remind them there is no subscription: they pay for the credits they use, and credits are enough to try the assistant from the browser.",
+  ],
+};
+DETAIL.call = {
+  serve: "È un assistente telefonico con intelligenza artificiale: risponde alle chiamate della tua attività, prende gli appuntamenti e risponde ai clienti al posto tuo.",
+  fare: ["Rispondere alle chiamate in italiano, anche quando sei occupato o chiuso", "Prendere appuntamenti nel tuo Google Calendar, senza doppie prenotazioni", "Rispondere solo con le informazioni che inserisci: orari, indirizzo, prezzi", "Fare chiamate in uscita, per esempio per confermare un appuntamento"],
+  per: "Piccole attività che ricevono telefonate: studi medici, parrucchieri, ristoranti, officine, palestre, studi professionali.",
+  utente: "L'utente non perde più chiamate e clienti, e si toglie il lavoro di gestire il telefono e gli appuntamenti.",
+};
+ESEMPI.call = [
+  { nome: "100 crediti", dettaglio: "circa 20 minuti di chiamate", prezzo: 10 },
+  { nome: "515 crediti", dettaglio: "pacchetto medio", prezzo: 50 },
+  { nome: "1.050 crediti", dettaglio: "pacchetto grande", prezzo: 100 },
+  { nome: "Numero dedicato", dettaglio: "ogni mese", prezzo: 50 },
 ];

@@ -1,6 +1,6 @@
 # Programma partner - app di tracciamento referral
 
-Traccia le vendite portate dai partner senza modificare i cinque siti.
+Traccia le vendite portate dai partner senza modificare i siti.
 
 ## Come funziona
 1. Crei un partner: l'app genera i link `/go/<codice>/<sito>` e un pannello privato `/p/<token>`.

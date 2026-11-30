@@ -71,6 +71,7 @@ export function guessSite(text: string | null | undefined): string | null {
   const t = (text ?? "").toLowerCase();
   if (!t) return null;
   if (t.includes("boost")) return "boost";
+  if (t.includes("agente di call") || t.includes("agente-di-call") || t.includes("numero dedicato")) return "call";
   if (t.includes("consulenza")) return "com";
   if (t.includes("liberamente")) return "lib";
   if (t.includes("compagnia") || t.includes("ghostwriting") || t.includes("solo ebook") || t.includes("libro completo") || t.includes("ebook + copertina")) return "cds";
