@@ -64,6 +64,16 @@ export default function SiteSlider() {
     if (scroll && el) el.scrollTo({ left: idx * el.clientWidth, behavior: reduced ? "auto" : "smooth" });
   }, [reduced]);
 
+  // un clic sull'anello 3D della home apre qui il sito scelto
+  useEffect(() => {
+    const h = (e: Event) => {
+      const idx = SITES.findIndex((x) => x.key === (e as CustomEvent<string>).detail);
+      if (idx >= 0) select(idx);
+    };
+    window.addEventListener("pp:site", h);
+    return () => window.removeEventListener("pp:site", h);
+  }, [select]);
+
   // aggiorna il sito attivo quando l'utente scorre col dito o col mouse
   function onScroll() {
     const el = track.current; if (!el) return;
