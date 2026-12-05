@@ -1,5 +1,7 @@
 import "./home.css";
 import SiteSlider from "./SiteSlider";
+import Ring3D from "./Ring3D";
+import Tilt from "./Tilt";
 import Simulator from "./Simulator";
 import Glow from "./Glow";
 import Brand from "./Brand";
@@ -74,22 +76,27 @@ export default function Home() {
           </p>
           <p className="hm-ex"><b className="hm-exl">Un esempio:</b> un cliente acquista a 39 €, a te vanno <b className="hm-gain">5,72 €</b>. Vedi ogni vendita nel pannello.</p>
         </div>
-        <figure className="hm-shot">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/panel-demo.png" width={1000} height={976} alt="I link personali nel pannello del partner: un link per ogni sito, con i pulsanti Copia il link e Condividi" fetchPriority="high" />
-          <figcaption>Dal tuo pannello copi il link e lo pubblichi dove vuoi.</figcaption>
-        </figure>
+        <div className="hm-r3"><Ring3D /><p className="hm-r3-cap">Trascina l&apos;anello e clicca un sito per vederlo.</p></div>
       </header>
       </div>
 
       <section className="hm-sec" id="come" aria-labelledby="come-t">
         <h2 id="come-t">Come funziona</h2>
         <p className="sub">Tre passi, nessun costo. Il resto lo fa il tuo link.</p>
-        <ol className="hm-steps">
-          {PASSI.map(([t, d], i) => (
-            <li key={t}><span className="n" aria-hidden="true">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
-          ))}
-        </ol>
+        <div className="hm-how">
+          <ol className="hm-steps">
+            {PASSI.map(([t, d], i) => (
+              <li key={t}><span className="n" aria-hidden="true">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
+            ))}
+          </ol>
+          <Tilt className="hm-tilt">
+            <figure className="hm-shot">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/panel-demo.png" width={1000} height={976} alt="I link personali nel pannello del partner: un link per ogni sito, con i pulsanti Copia il link e Condividi" loading="lazy" />
+              <figcaption>Dal tuo pannello copi il link e lo pubblichi dove vuoi.</figcaption>
+            </figure>
+          </Tilt>
+        </div>
       </section>
 
       <section className="hero-home hm-stage" id="siti" data-glow>

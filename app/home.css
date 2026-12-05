@@ -128,3 +128,30 @@
 .hm-top .hm-ex b.hm-exl { color: #fff; }
 .hm-end { background: #16134d; }
 .hm-rules { margin-top: 24px; }
+
+/* Home immersiva: anello 3D a destra, che esce dalla colonna fino al bordo dello schermo */
+body:has(.hm-page) { overflow-x: clip; }
+.hm-top { position: relative; }
+.hm-hero { grid-template-columns: minmax(0, 540px) minmax(0, 1fr); min-height: min(680px, calc(100dvh - 90px)); }
+.hm-hero > div:first-child { position: relative; z-index: 2; }
+.hm-r3 { position: absolute; top: 0; bottom: 0; right: calc(50% - 50vw); width: min(62vw, 960px); z-index: 1; }
+.r3 { position: absolute; inset: 0 0 34px 0; }
+.r3-canvas { display: block; width: 100%; height: 100%; }
+.r3-fallback { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: center; padding: 24px; }
+.r3-fallback img { width: 100%; height: auto; border-radius: 12px; }
+.hm-r3-cap { position: absolute; left: 0; right: 0; bottom: 6px; margin: 0; text-align: center; font-size: 14px; color: #b5bce6; pointer-events: none; }
+
+/* Passi con il pannello che si inclina */
+.hm-how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 40px; align-items: center; }
+.hm-how .hm-steps { grid-template-columns: 1fr; }
+.hm-how .hm-steps li { display: grid; grid-template-columns: 72px 1fr; column-gap: 8px; }
+.hm-how .hm-steps li + li { border-left: 0; border-top: 1px solid #cfdcf7; }
+.hm-how .hm-steps .n { grid-row: span 2; }
+.hm-tilt { transition: transform .12s cubic-bezier(.22, 1, .36, 1); transform-style: preserve-3d; will-change: transform; }
+.hm-tilt .hm-shot img { box-shadow: 0 0 0 1px rgba(22, 19, 77, .12), 0 36px 50px -26px rgba(22, 19, 77, .55); }
+
+@media (max-width: 860px) {
+  .hm-hero { grid-template-columns: 1fr; min-height: 0; }
+  .hm-r3 { position: relative; right: auto; top: auto; bottom: auto; width: 100%; height: 330px; margin-top: 0; }
+  .hm-how { grid-template-columns: 1fr; }
+}
