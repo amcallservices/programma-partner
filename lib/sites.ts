@@ -72,6 +72,15 @@ export const SITES: Site[] = [
     pitch: "Un assistente telefonico con intelligenza artificiale risponde alle chiamate della tua attività, prende gli appuntamenti nel tuo Google Calendar e risponde alle domande dei clienti.",
     bullets: ["Risponde 24 ore su 24, in italiano", "Appuntamenti su Google Calendar, senza doppie prenotazioni", "Paghi a crediti, solo i minuti usati"],
   },
+  {
+    key: "web",
+    name: "Software House 3D",
+    url: "https://sitiweblocali.site",
+    color: "#be185d",
+    headline: "Il tuo sito web, da guardare e da toccare",
+    pitch: "Siti web con effetti 3D per attività locali: parrucchieri, estetiste, ristoranti, studi professionali. Trenta vetrine di esempio da provare e tre pacchetti, con appuntamenti su Google Calendar e SEO locale.",
+    bullets: ["30 vetrine di esempio, una per tipo di attività", "Tre pacchetti: Base, Plus e Immersivo", "Dominio .it, hosting e modulo appuntamenti inclusi"],
+  },
 ];
 
 export function getSite(key: string): Site | undefined {
@@ -115,6 +124,12 @@ SITE_EN.call = {
   headline: "Callers always get an answer",
   pitch: "An AI phone assistant answers your business calls, books appointments in your Google Calendar and answers your customers' questions.",
   bullets: ["Answers around the clock, in Italian", "Appointments on Google Calendar, no double bookings", "Pay with credits, only for the minutes used"],
+};
+
+SITE_EN.web = {
+  headline: "Your website, to look at and to touch",
+  pitch: "Websites with 3D effects for local businesses: hairdressers, beauty salons, restaurants, professional offices. Thirty sample showcases to try and three packages, with appointments on Google Calendar and local SEO.",
+  bullets: ["30 sample showcases, one for each type of business", "Three packages: Base, Plus and Immersivo", ".it domain, hosting and appointment form included"],
 };
 
 /** Suggerimenti per i partner: come attirare nuovi utenti, sito per sito. */
@@ -333,4 +348,35 @@ ESEMPI.call = [
   { nome: "515 crediti", dettaglio: "pacchetto medio", prezzo: 50 },
   { nome: "1.050 crediti", dettaglio: "pacchetto grande", prezzo: 100 },
   { nome: "Numero dedicato", dettaglio: "ogni mese", prezzo: 50 },
+];
+
+/* Software House 3D (ottavo sito). Pacchetti letti sul sito il 05/12/2026: prezzo una tantum, più un canone annuale per dominio, hosting e assistenza. */
+TIPS.it.web = {
+  who: "Titolari di attività locali che non hanno un sito, o ne hanno uno vecchio: parrucchieri, estetiste, barbieri, ristoranti, B&B, agenti immobiliari, studi professionali, officine, palestre.",
+  ideas: [
+    "Parti da una domanda: «Chi ti cerca su Google cosa trova?». Un'attività senza sito perde i clienti che cercano online.",
+    "Manda il link a un titolare che conosci e digli di aprire la vetrina del suo mestiere: sul sito ce ne sono trenta, una per tipo di attività.",
+    "Fai notare che il sito prende gli appuntamenti da solo, sul Google Calendar del titolare, e che dominio .it e hosting sono compresi.",
+    "Presenta i tre pacchetti in modo semplice: Base per iniziare, Plus per un sito completo, Immersivo per chi vuole stupire.",
+  ],
+};
+TIPS.en.web = {
+  who: "Owners of local businesses with no website or an old one: hairdressers, beauty salons, barbers, restaurants, B&Bs, estate agents, professional offices, garages, gyms.",
+  ideas: [
+    "Start with a question: \"What do people find when they search for you on Google?\". A business with no site loses the customers who search online.",
+    "Send the link to an owner you know and ask them to open the showcase for their trade: the site has thirty, one for each type of business.",
+    "Point out that the site takes appointments by itself, on the owner's Google Calendar, and that the .it domain and hosting are included.",
+    "Present the three packages simply: Base to start, Plus for a complete site, Immersivo for those who want to impress.",
+  ],
+};
+DETAIL.web = {
+  serve: "È una software house che realizza siti web con effetti 3D per attività locali: il titolare sceglie un pacchetto e riceve un sito pronto, con dominio e hosting.",
+  fare: ["Guardare 30 vetrine di esempio, una per tipo di attività", "Scegliere tra i pacchetti Base, Plus e Immersivo", "Avere un modulo appuntamenti collegato a Google Calendar", "Prenotare una call su WhatsApp per il proprio sito"],
+  per: "Parrucchieri, estetiste, ristoranti, B&B, agenti immobiliari, studi professionali e altre attività locali, con o senza sito.",
+  utente: "Il titolare ha un sito che lo fa trovare su Google e gli porta richieste e appuntamenti, senza occuparsi di dominio, hosting e sicurezza.",
+};
+ESEMPI.web = [
+  { nome: "Pack Base", dettaglio: "3D leggero, una pagina", prezzo: 490 },
+  { nome: "Pack Plus", dettaglio: "4-5 pagine, 3D su più sezioni", prezzo: 790 },
+  { nome: "Pack Immersivo", dettaglio: "3D a tutto schermo", prezzo: 1490 },
 ];

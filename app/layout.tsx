@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Programma partner: guadagna il 15% portando utenti ai siti Self Publishing", template: "%s | Programma partner" },
   description:
-    "Programma di affiliazione per l'ecosistema Self Publishing: condividi il tuo link personale e ricevi il 15% sul netto di ogni acquisto su Scrittore Site, Liberamente, Self Publishing Italia, Compagnia di Scrittura, Agente di call e BOOST AI. Pagamento mensile con bonifico dai 20 €.",
+    "Programma di affiliazione per l'ecosistema Self Publishing: condividi il tuo link personale e ricevi il 15% sul netto di ogni acquisto su Scrittore Site, Liberamente, Self Publishing Italia, Compagnia di Scrittura, Agente di call, Software House 3D e BOOST AI. Pagamento mensile con bonifico dai 20 €.",
   applicationName: "Programma partner",
   keywords: ["programma di affiliazione", "programma partner", "guadagnare con i referral", "self publishing", "scrittura libri con AI", "ebook", "marketing con AI", "Scrittore Site", "Liberamente", "BOOST AI"],
   alternates: { canonical: "/" },

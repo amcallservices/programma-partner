@@ -3,13 +3,13 @@
 > Programma di affiliazione italiano: il partner condivide un link personale per ciascun sito dell'ecosistema Self Publishing e riceve il 15% sul netto di ogni acquisto fatto da chi ha portato.
 
 ## Come funziona
-- Il partner riceve un pannello privato con i link personali dei sette siti.
+- Il partner riceve un pannello privato con i link personali degli otto siti.
 - Chi apre il link lascia l'email e viene portato sul sito scelto; l'acquisto viene collegato al partner tramite l'email (primo partner che ha segnalato la persona, valido 12 mesi).
 - Compenso: 15% sul netto incassato (dopo le commissioni di pagamento), uguale per tutti i siti.
 - Il compenso matura dopo 30 giorni (periodo di rimborso) e viene pagato ogni mese con bonifico su IBAN, quando il maturato raggiunge 20 €.
 - Non servono modifiche ai siti né codici sconto. I guadagni non sono garantiti: dipendono dall'impegno del partner.
 
-## I sette siti
+## Gli otto siti
 - Scrittore Site (sito): https://scrittore.site - scrivere un libro con l'AI, a crediti.
 - Scrittore Site (software): https://scrittoresite.streamlit.app - il software con chat guidata per scrivere libri.
 - Liberamente: https://liberamente.site - store di ebook di autori indipendenti, 50% di royalty agli autori.
@@ -17,6 +17,7 @@
 - BOOST AI: https://boost-ai-two.vercel.app - marketing con agenti AI, a crediti.
 - Compagnia di Scrittura: https://compagniadiscrittura.site - ghostwriting di ebook (150 pagine) da 19,99 €, con copertina e revisione facoltative.
 - Agente di call: https://agente-di-call.vercel.app - assistente telefonico con intelligenza artificiale per piccole attività, a crediti.
+- Software House 3D: https://sitiweblocali.site - siti web con effetti 3D per attività locali, tre pacchetti (Base 490 €, Plus 790 €, Immersivo 1.490 €, più un canone annuale).
 
 ## Pagine
 - Home: https://programma-partner.vercel.app/

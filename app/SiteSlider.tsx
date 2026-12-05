@@ -3,13 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DETAIL, ESEMPI, SITES } from "@/lib/sites";
 
-const LIGHT: Record<string, string> = { seo: "#2dd4bf", soft: "#60a5fa", lib: "#fb923c", com: "#a5a0ff", boost: "#c4b5fd", cds: "#fcd34d", call: "#22d3ee" };
+const LIGHT: Record<string, string> = { seo: "#2dd4bf", soft: "#60a5fa", lib: "#fb923c", com: "#a5a0ff", boost: "#c4b5fd", cds: "#fcd34d", call: "#22d3ee", web: "#f9a8d4" };
 const GRAD: Record<string, string> = {
   seo: "linear-gradient(135deg,#0f766e,#134e4a)", soft: "linear-gradient(135deg,#2563eb,#1e3a8a)", lib: "linear-gradient(135deg,#ea580c,#9a3412)",
-  com: "linear-gradient(135deg,#4f46c8,#1b1464)", boost: "linear-gradient(135deg,#7c3aed,#4c1d95)", cds: "linear-gradient(135deg,#374151,#111827)", call: "linear-gradient(135deg,#0e7490,#164e63)",
+  com: "linear-gradient(135deg,#4f46c8,#1b1464)", boost: "linear-gradient(135deg,#7c3aed,#4c1d95)", cds: "linear-gradient(135deg,#374151,#111827)", call: "linear-gradient(135deg,#0e7490,#164e63)", web: "linear-gradient(135deg,#9d174d,#2a0f1d)",
 };
 const PCT = 15;
-const eur = (n: number) => n.toLocaleString("it-IT", { style: "currency", currency: "EUR" });
+const eur = (n: number) => n.toLocaleString("it-IT", { style: "currency", currency: "EUR", useGrouping: "always" as unknown as boolean });
 /** Compenso stimato: 15% sul netto, cioè dopo circa 1,5% + 0,25 € di commissioni di pagamento; arrotondato per difetto al centesimo. */
 const gain = (price: number) => Math.floor(Math.max(price - (price * 0.015 + 0.25), 0) * PCT) / 100;
 const W = 1280, H = 800, MS = 6500;
@@ -80,7 +80,7 @@ export default function SiteSlider() {
   const s = SITES[i];
   const d = DETAIL[s.key];
   return (
-    <div ref={root} className="ss" aria-roledescription="carousel" aria-label="I sette siti da promuovere"
+    <div ref={root} className="ss" aria-roledescription="carousel" aria-label="Gli otto siti da promuovere"
       onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}
       onKeyDown={(e) => { if (e.key === "ArrowRight") select(i + 1); if (e.key === "ArrowLeft") select(i - 1); }}>
       <div className="ss-main">

@@ -26,7 +26,7 @@ const JSON_LD = {
     },
     {
       "@type": "Service", name: "Programma di affiliazione dell'ecosistema Self Publishing", serviceType: "Programma di affiliazione", provider: { "@id": `${SITE_URL}/#org` }, areaServed: "IT",
-      description: "Il partner condivide un link personale per ciascuno dei sette siti e riceve il 15% sul netto di ogni acquisto. Il compenso matura dopo 30 giorni e viene pagato ogni mese con bonifico dai 20 €.",
+      description: "Il partner condivide un link personale per ciascuno degli otto siti e riceve il 15% sul netto di ogni acquisto. Il compenso matura dopo 30 giorni e viene pagato ogni mese con bonifico dai 20 €.",
     },
     { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ],
@@ -57,7 +57,7 @@ export default function Home() {
         <Brand />
         <div className="hm-links">
           <a href="#come">Come funziona</a>
-          <a href="#siti">I 7 siti</a>
+          <a href="#siti">Gli 8 siti</a>
           <a href="#calcolo">Guadagni</a>
           <a href="#domande">Domande</a>
           <a className="btn small" href={WA} target="_blank" rel="noopener noreferrer">Scrivici<span className="hm-lg">&nbsp;su WhatsApp</span></a>
@@ -67,7 +67,7 @@ export default function Home() {
       <header className="hm-hero">
         <div>
           <h1>Condividi un link. Guadagni il <span className="hm-gain">15%</span> su ogni vendita.</h1>
-          <p className="lead">Ricevi un link personale per ognuno dei 7 siti. Quando chi lo apre acquista, il 15% è tuo.</p>
+          <p className="lead">Ricevi un link personale per ognuno degli 8 siti. Quando chi lo apre acquista, il 15% è tuo.</p>
           <p className="hm-cta">
             <a className="btn" href={WA} target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a>
             <a className="btn ghost" href="/demo">Guarda il pannello di prova</a>
@@ -94,7 +94,7 @@ export default function Home() {
 
       <section className="hero-home hm-stage" id="siti" data-glow>
         <div className="ss-intro">
-          <h2>I 7 siti che puoi promuovere con il tuo link</h2>
+          <h2>Gli 8 siti che puoi promuovere con il tuo link</h2>
           <p>Scegli quelli più adatti al tuo pubblico: per ognuno vedi a chi serve, cosa offre e quanto puoi guadagnare.</p>
         </div>
         <SiteSlider />
